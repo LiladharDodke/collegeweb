@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusLink — Your Campus Community</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Auth Pages -->
+    <div id="auth-container" class="page active">
+      <!-- Login Page -->
+      <div id="page-login" class="auth-page active">
+        <div class="auth-split">
+          <div class="auth-brand">
+            <div class="brand-content">
+              <div class="brand-logo">
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2.5"/>
+                  <path d="M14 32C14 32 17 26 24 26C31 26 34 32 34 32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="24" cy="18" r="5" stroke="currentColor" stroke-width="2.5"/>
+                  <path d="M8 20C8 20 10 15 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                  <path d="M40 20C40 20 38 15 34 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                </svg>
+              </div>
+              <h1>Campus<span>Link</span></h1>
+              <p class="brand-tagline">Your verified campus community — connect, share, and thrive together.</p>
+              <div class="brand-features">
+                <div class="feat"><span class="feat-icon">🔐</span> College-only access</div>
+                <div class="feat"><span class="feat-icon">⚡</span> Real-time messaging</div>
+                <div class="feat"><span class="feat-icon">🤝</span> Trusted connections</div>
+              </div>
+            </div>
+            <div class="brand-art">
+              <div class="orbit orbit-1"><div class="orbit-dot"></div></div>
+              <div class="orbit orbit-2"><div class="orbit-dot"></div></div>
+              <div class="orbit orbit-3"><div class="orbit-dot"></div></div>
+            </div>
+          </div>
+          <div class="auth-form-panel">
+            <div class="auth-card">
+              <h2>Welcome back</h2>
+              <p class="auth-sub">Sign in to your campus account</p>
+              <form id="login-form" onsubmit="handleLogin(event)">
+                <div class="field-group">
+                  <label>College Email</label>
+                  <input type="email" id="login-email" placeholder="you@college.edu" required />
+                </div>
+                <div class="field-group">
+                  <label>Password</label>
+                  <input type="password" id="login-password" placeholder="••••••••" required />
+                </div>
+                <div id="login-error" class="form-error hidden"></div>
+                <button type="submit" class="btn-primary full-width" id="login-btn">
+                  <span>Sign In</span>
+                </button>
+              </form>
+              <div class="auth-switch">
+                Don't have an account? <a href="#" onclick="showPage('register')">Register</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Register Page -->
+      <div id="page-register" class="auth-page">
+        <div class="auth-split">
+          <div class="auth-brand">
+            <div class="brand-content">
+              <div class="brand-logo">
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2.5"/>
+                  <path d="M14 32C14 32 17 26 24 26C31 26 34 32 34 32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="24" cy="18" r="5" stroke="currentColor" stroke-width="2.5"/>
+                </svg>
+              </div>
+              <h1>Campus<span>Link</span></h1>
+              <p class="brand-tagline">Join thousands of students on the most trusted campus network.</p>
+            </div>
+            <div class="brand-art">
+              <div class="orbit orbit-1"><div class="orbit-dot"></div></div>
+              <div class="orbit orbit-2"><div class="orbit-dot"></div></div>
+            </div>
+          </div>
+          <div class="auth-form-panel">
+            <div class="auth-card">
+              <h2>Create account</h2>
+              <p class="auth-sub">Join your campus community today</p>
+              <form id="register-form" onsubmit="handleRegister(event)">
+                <div class="field-group">
+                  <label>Full Name</label>
+                  <input type="text" id="reg-name" placeholder="Your full name" required minlength="2" />
+                </div>
+                <div class="field-group">
+                  <label>College Email</label>
+                  <input type="email" id="reg-email" placeholder="you@college.edu" required />
+                </div>
+                <div class="field-group">
+                  <label>Password</label>
+                  <input type="password" id="reg-password" placeholder="Min. 8 characters" required minlength="8" />
+                </div>
+                <div id="register-error" class="form-error hidden"></div>
+                <button type="submit" class="btn-primary full-width" id="register-btn">
+                  <span>Create Account</span>
+                </button>
+              </form>
+              <div class="auth-switch">
+                Already have an account? <a href="#" onclick="showPage('login')">Sign in</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OTP Verification Page -->
+      <div id="page-verify" class="auth-page">
+        <div class="auth-split">
+          <div class="auth-brand">
+            <div class="brand-content">
+              <div class="brand-logo">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2.5"/>
+                  <path d="M14 32C14 32 17 26 24 26C31 26 34 32 34 32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="24" cy="18" r="5" stroke="currentColor" stroke-width="2.5"/>
+                </svg>
+              </div>
+              <h1>Campus<span>Link</span></h1>
+              <p class="brand-tagline">Verify your college email to unlock full access.</p>
+            </div>
+          </div>
+          <div class="auth-form-panel">
+            <div class="auth-card">
+              <div class="verify-icon">📬</div>
+              <h2>Check your inbox</h2>
+              <p class="auth-sub" id="verify-email-hint">We sent a 6-digit code to your email</p>
+              <form id="verify-form" onsubmit="handleVerify(event)">
+                <div class="otp-inputs">
+                  <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+                  <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+                  <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+                  <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+                  <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+                  <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]" inputmode="numeric" />
+                </div>
+                <div id="verify-error" class="form-error hidden"></div>
+                <button type="submit" class="btn-primary full-width" id="verify-btn">Verify Email</button>
+              </form>
+              <div class="resend-area">
+                Didn't receive it? <a href="#" id="resend-otp-btn" onclick="resendOTP(event)">Resend code</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="main-container" class="page hidden">
+      <!-- Navigation -->
+      <nav id="navbar">
+        <div class="nav-brand" onclick="navigateTo('feed')">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M14 32C14 32 17 26 24 26C31 26 34 32 34 32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="24" cy="18" r="5" stroke="currentColor" stroke-width="2.5"/>
+          </svg>
+          <span>Campus<strong>Link</strong></span>
+        </div>
+
+        <div class="nav-search">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none">
+              <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <input type="text" id="nav-search" placeholder="Search people..." oninput="handleSearch(this.value)" />
+          </div>
+          <div id="search-dropdown" class="search-dropdown hidden"></div>
+        </div>
+
+        <div class="nav-actions">
+          <button class="nav-btn" onclick="navigateTo('feed')" id="nav-feed" title="Feed">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/></svg>
+          </button>
+          <button class="nav-btn" onclick="navigateTo('connections')" id="nav-connections" title="Connections">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" fill="currentColor"/></svg>
+          </button>
+          <button class="nav-btn" onclick="navigateTo('chat')" id="nav-chat" title="Messages">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <span id="chat-badge" class="badge hidden">0</span>
+          </button>
+          <button class="nav-btn notification-btn" onclick="toggleNotifications()" id="nav-notif" title="Notifications">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" fill="currentColor"/></svg>
+            <span id="notif-badge" class="badge hidden">0</span>
+          </button>
+          <div class="nav-avatar" onclick="navigateTo('profile')" id="nav-user-avatar">
+            <img src="" alt="" id="nav-avatar-img" />
+          </div>
+        </div>
+
+        <!-- Notifications Panel -->
+        <div id="notifications-panel" class="notif-panel hidden">
+          <div class="notif-header">
+            <span>Notifications</span>
+            <button onclick="clearNotifications()">Clear all</button>
+          </div>
+          <div id="notif-list"></div>
+        </div>
+      </nav>
+
+      <!-- Pages -->
+      <main id="main-content">
+        <!-- Feed Page -->
+        <div id="page-feed" class="main-page">
+          <div class="feed-layout">
+            <div class="feed-sidebar">
+              <div class="sidebar-profile-card" id="sidebar-profile">
+                <div class="sp-cover"></div>
+                <div class="sp-avatar"><img id="sp-avatar-img" src="" alt="" /></div>
+                <div class="sp-name" id="sp-name"></div>
+                <div class="sp-email" id="sp-email"></div>
+                <div class="sp-bio" id="sp-bio"></div>
+                <button class="btn-outline-sm" onclick="navigateTo('profile')">Edit Profile</button>
+              </div>
+            </div>
+
+            <div class="feed-main">
+              <!-- Create Post -->
+              <div class="create-post-card">
+                <div class="cp-top">
+                  <div class="cp-avatar"><img id="cp-avatar" src="" alt="" /></div>
+                  <div class="cp-input-wrap">
+                    <textarea id="post-text" placeholder="What's on your mind?" rows="1" oninput="autoResize(this)"></textarea>
+                  </div>
+                </div>
+                <div id="media-preview" class="media-preview hidden">
+                  <button class="remove-media" onclick="removeMedia()">✕</button>
+                  <img id="media-preview-img" class="hidden" />
+                  <video id="media-preview-vid" class="hidden" controls></video>
+                </div>
+                <div class="cp-actions">
+                  <label class="cp-media-btn" title="Add photo/video">
+                    <input type="file" id="post-media" accept="image/*,video/*" onchange="previewMedia(this)" hidden />
+                    <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                    <span>Photo/Video</span>
+                  </label>
+                  <button class="btn-primary-sm" onclick="createPost()" id="post-btn">Post</button>
+                </div>
+              </div>
+
+              <!-- Feed Posts -->
+              <div id="feed-posts">
+                <div class="loading-spinner"><div class="spinner"></div></div>
+              </div>
+              <div id="feed-load-more" class="load-more hidden">
+                <button onclick="loadMorePosts()">Load more</button>
+              </div>
+            </div>
+
+            <div class="feed-right-sidebar">
+              <div class="sidebar-card">
+                <h3>Pending Requests</h3>
+                <div id="pending-requests-mini"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="page-profile" class="main-page hidden">
+          <div class="profile-layout">
+            <div class="profile-card">
+              <div class="profile-cover">
+                <div class="cover-gradient"></div>
+              </div>
+              <div class="profile-info">
+                <div class="profile-avatar-wrap">
+                  <img id="profile-pic" src="" alt="" class="profile-avatar" />
+                  <label class="avatar-upload-btn" title="Change photo" id="avatar-upload-label">
+                    <input type="file" id="avatar-upload" accept="image/*" onchange="uploadAvatar(this)" hidden />
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 15.2A3.2 3.2 0 1 0 12 8.8a3.2 3.2 0 0 0 0 6.4z" stroke="currentColor" stroke-width="1.8"/><path d="M9 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16 3l2 2-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  </label>
+                </div>
+                <div class="profile-details">
+                  <div class="profile-name-row">
+                    <div>
+                      <h2 id="profile-name"></h2>
+                      <p id="profile-email" class="profile-email-text"></p>
+                    </div>
+                    <div id="profile-actions"></div>
+                  </div>
+                  <div id="profile-bio-display" class="profile-bio"></div>
+                  <div class="profile-stats">
+                    <div class="stat"><span id="stat-posts">0</span><label>Posts</label></div>
+                    <div class="stat"><span id="stat-connections">0</span><label>Connections</label></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Edit Profile Form (own profile only) -->
+            <div id="edit-profile-card" class="sidebar-card hidden">
+              <h3>Edit Profile</h3>
+              <div class="field-group">
+                <label>Name</label>
+                <input type="text" id="edit-name" />
+              </div>
+              <div class="field-group">
+                <label>Bio</label>
+                <textarea id="edit-bio" rows="3" placeholder="Tell your campus about you..."></textarea>
+              </div>
+              <div class="edit-profile-btns">
+                <button class="btn-outline-sm" onclick="cancelEdit()">Cancel</button>
+                <button class="btn-primary-sm" onclick="saveProfile()">Save</button>
+              </div>
+            </div>
+
+            <!-- User Posts -->
+            <div>
+              <h3 style="margin: 0 0 16px; font-size: 1.1rem; font-weight: 700;">Posts</h3>
+              <div id="profile-posts"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Connections Page -->
+        <div id="page-connections" class="main-page hidden">
+          <div class="connections-layout">
+            <div>
+              <div class="page-header">
+                <h2>My Connections</h2>
+              </div>
+              <div id="connections-list" class="user-grid"></div>
+            </div>
+            <div>
+              <div class="page-header">
+                <h2>Pending Requests</h2>
+                <span id="pending-count" class="badge-count">0</span>
+              </div>
+              <div id="pending-list" class="user-grid"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat Page -->
+        <div id="page-chat" class="main-page hidden">
+          <div class="chat-layout">
+            <!-- Conversation List -->
+            <div class="chat-sidebar">
+              <div class="chat-sidebar-header">
+                <h3>Messages</h3>
+              </div>
+              <div id="conversation-list"></div>
+            </div>
+
+            <!-- Chat Window -->
+            <div class="chat-window" id="chat-window">
+              <div class="chat-empty-state" id="chat-empty">
+                <div class="chat-empty-icon">💬</div>
+                <h3>Select a conversation</h3>
+                <p>Choose someone from your connections to start chatting</p>
+              </div>
+
+              <div id="active-chat" class="hidden">
+                <div class="chat-header">
+                  <div class="chat-header-user">
+                    <div class="chat-avatar-wrap">
+                      <img id="chat-user-pic" src="" alt="" />
+                      <span id="chat-online-dot" class="online-dot hidden"></span>
+                    </div>
+                    <div>
+                      <div id="chat-user-name" class="chat-user-name"></div>
+                      <div id="chat-user-status" class="chat-user-status">offline</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="chat-messages" class="chat-messages">
+                  <div class="loading-spinner"><div class="spinner"></div></div>
+                </div>
+
+                <div id="typing-indicator" class="typing-indicator hidden">
+                  <span id="typing-name"></span> is typing<span class="typing-dots"><span>.</span><span>.</span><span>.</span></span>
+                </div>
+
+                <div class="chat-input-area">
+                  <input type="text" id="msg-input" placeholder="Type a message..." 
+                    oninput="handleTyping()" onkeydown="handleMsgKey(event)" maxlength="1000" />
+                  <button class="send-btn" onclick="sendMessage()" id="send-btn">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/socket.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/feed.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/connections.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
